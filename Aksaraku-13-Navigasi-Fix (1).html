@@ -489,4 +489,35 @@ return new Blob([Uint8Array.from(o,ch=>ch.charCodeAt(0))],{type:'application/pdf
 const exPdf=n=>saveFile(slug(n.t)+'.pdf',buildPdf(n));
 /* ---------- Init ---------- */
 dbOpen().catch(()=>{LS=true;localStorage.setItem('ak_t','1')}).then(load).then(recover).then(purgeOld).then(async()=>{applyTheme();bioOK=await Bio.available();if(hasLock())lockUI();render();navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}).catch(()=>{$('#app').innerHTML='<p class="empty">Penyimpanan browser tidak tersedia. Buka bukan di mode pribadi.</p>'});
+</script> <script>
+(function () {
+  let startX = 0;
+  let startY = 0;
+  let startTime = 0;
+
+  document.addEventListener('touchstart', function(e) {
+    if (!e.touches || e.touches.length !== 1) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    startTime = Date.now();
+  }, { passive: true });
+
+  document.addEventListener('touchend', function(e) {
+    if (!e.changedTouches || e.changedTouches.length !== 1) return;
+
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+    const dx = endX - startX;
+    const dy = endY - startY;
+
+    if (
+      startX < 80 &&
+      dx > 100 &&
+      Math.abs(dy) < 70 &&
+      Date.now() - startTime < 700
+    ) {
+      history.back();
+    }
+  }, { passive: true });
+})();
 </script></body></html>
